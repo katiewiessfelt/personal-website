@@ -693,4 +693,65 @@ router.get("/work-history", (req, res) => {
   ])
 });
 
+router.get("/projects", (req, res) => {
+  res.json(
+    [
+      {
+        title: "Castle CMS",
+        href: "https://castlecms.io",
+        snippet: "Backend contributions in Python for CastleCMS, a custom content management system by Wildcard Corp.",
+        description: "I contributed Python code across several backend repositories supporting CastleCMS, a custom content management system developed by Wildcard Corp. My work focused on enhancing backend functionality, maintaining clean and scalable code, and ensuring smooth integration within the larger system architecture. This project deepened my experience working within established codebases and collaborating on enterprise-level software.",
+        image: "/images/logos/CastleCMS.png",
+        alt: "Castle CMS logo",
+        links: [
+          {
+            title: "sha256",
+            href: "https://github.com/castlecms/castle.cms/pull/553",
+          },
+          {
+            title: "Fix celery",
+            href: "https://github.com/castlecms/castle.cms/pull/554",
+          },
+          {
+            title: "Dynamic form",
+            href: "https://github.com/castlecms/castle.cms/pull/572",
+          },
+          {
+            title: "Open AI",
+            href: "https://github.com/castlecms/castle.cms/pull/580",
+          },
+          {
+            title: "Fix upload file form",
+            href: "https://github.com/castlecms/castle.cms/pull/583",
+          },
+          {
+            title: "Query Listing",
+            href: "https://github.com/castlecms/castle.cms/pull/612",
+          }
+        ]
+      },
+      {
+        title: "Personal Projects",
+        snippet: "A collection of personal projects showcasing design, problem-solving, and web development skills.",
+        description: "I enjoy exploring new technologies and sharpening my skills through personal projects. The following projects reflect my ability to learn independently, take ideas from concept to code, and apply both design and development practices across different contexts.",
+        image: "/images/logos/katieWiessfelt.png",
+        alt: "Katie Wiessfelt logo",
+        links: [
+          {
+            title: "Bed and Biscuits",
+            href: "/projects/bed-and-biscuits",
+          },
+          {
+            title: "Portfolio",
+            href: "/projects/portfolio",
+          },
+          {
+            title: "TIBI",
+            href: "/projects/TIBI",
+          },
+        ]
+      },
+    ]
+  )
+})
 export default router;

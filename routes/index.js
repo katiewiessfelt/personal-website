@@ -14,8 +14,7 @@ router.get("/about", (req, res) => {
 router.get("/work-history", async (req, res) => {
   try {
     // Construct absolute URL for the internal endpoint
-    const apiServerUrl = `${req.protocol}://${req.get("host")}`;
-    const response = await fetch(`${apiServerUrl}/api/work-history`);
+    const response = await fetch(`${req.protocol}://${req.get("host")}/api/work-history`);
 
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);
@@ -39,8 +38,26 @@ router.get("/experience", (req, res) => {
 });
 
 // -- projects
-router.get("/projects", (req, res) => {
-  res.render("projects", { title: "Projects" });
+router.get("/projects", async (req, res) => {
+  try {
+    // Construct absolute URL for the internal endpoint
+    const response = await fetch(`${req.protocol}://${req.get("host")}/api/projects`);
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+    const projects = await response.json();
+    const data = {
+      title: "Projects",
+      projects: projects
+    };
+
+    res.render("projects", data);
+  } catch (error) {
+    console.error("Error fetching internal API:", error);
+    res.status(500).send("Internal Server Error");
+  }
 });
 
 router.get("/projects/TIBI", (req, res) => {
