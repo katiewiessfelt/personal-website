@@ -52,6 +52,11 @@
         }
     }
 
+    span.dropdown-item.h4 {
+        color: black;
+        margin-bottom: 0;
+    }
+
     .dropdown-divider {
         height: 1px;
         background-color: var(--white);
@@ -69,7 +74,6 @@
     .category,
     .category:hover {
         background: rgba(255, 255, 255, 0.5) !important;
-        color: black !important;
     }
 
     .sub-category {

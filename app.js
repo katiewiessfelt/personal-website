@@ -16,10 +16,28 @@ app.set('view engine', 'ejs');
 // Set the directory for static files (CSS, JS, images)
 app.use(express.static('public'));
 
+// Header middleware
+app.use(async (req, res, next) => {
+  if (req.path.startsWith('/api')) {
+    return next();
+  }
+
+  try {
+    const response = await fetch(`${req.protocol}://${req.get("host")}/api/navigation`);
+
+    res.locals.header = await response.json();
+
+  } catch (error) {
+    console.error(err);
+    res.locals.header = {};
+  }
+
+  next();
+});
+
 // Routes
 app.use('/', pageRoutes);      // handles '/'
 app.use('/api', apiRoutes);   // handles '/api/'
-
 
 // Start the server
 const PORT = process.env.PORT || 3000;

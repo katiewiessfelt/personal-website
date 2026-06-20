@@ -1,135 +1,86 @@
 <div id="header" class="row">
   <!-- full nav -->
   <div id="full-nav" class="flex-row justify-content-around my-3">
-    <div class="btn-group">
-      <button name="home" type="button" class="btn">
-        HOME
-      </button>
-    </div>
-    <div class="btn-group">
-      <button type="button" class="btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-        PROJECTS
-      </button>
-      <ul class="dropdown-menu">
-        <li><a class="dropdown-item h4" href="/projects">Projects</a></li>
-        <li>
-          <hr class="dropdown-divider">
-        </li>
-        <li>
-          <span class="dropdown-item category h4">Castle CMS</span>
-          <ul>
-            <li><a class="dropdown-item h6" href="https://github.com/castlecms/castle.cms/pull/553">SHA256</a></li>
-            <li><a class="dropdown-item h6" href="https://github.com/castlecms/castle.cms/pull/554">Fix Celery</a></li>
-            <li><a class="dropdown-item h6" href="https://github.com/castlecms/castle.cms/pull/572">Dynamic Form</a>
-            <li><a class="dropdown-item h6" href="https://github.com/castlecms/castle.cms/pull/580">Open AI</a>
-            <li><a class="dropdown-item h6" href="https://github.com/castlecms/castle.cms/pull/583">Fix Upload File
-                Form</a>
-            <li><a class="dropdown-item h6" href="https://github.com/castlecms/castle.cms/pull/612">Query Listing</a>
-          </ul>
-        </li>
-        <li>
-          <span class="dropdown-item category h4">TIBI</span>
-          <ul>
-            <li><a class="dropdown-item h6" href="/projects/TIBI">Wireframes</a></li>
-          </ul>
-        </li>
-        <li>
-          <span class="dropdown-item category h4 text-uppercase">Personal Projects</span>
-          <ul>
+    <% header.forEach(item => { %>
+      <% if (item.dropdown !== undefined) { %>
+        <div class="btn-group">
+          <button type="button" class="btn text-uppercase dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <%= item.title %>
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item h4" href="<%= item.href %>">View All</a></li>
             <li>
-              <span class="dropdown-item h5 sub-category">Bed and Biscuits</span>
-              <ul>
-                <li><a class="dropdown-item h6" href="/projects/bed-and-biscuits">Wireframes</a></li>
-                <li><a class="dropdown-item h6" href="https://github.com/katiewiessfelt/bed-and-biscuits">Github</a>
-                </li>
-                <li><a class="dropdown-item h6" href="https://katiewiessfelt.github.io/bed-and-biscuits/">Site</a>
-              </ul>
+              <hr class="dropdown-divider">
             </li>
             <li>
-              <span class="dropdown-item h5 sub-category">Portfolio</span>
-              <ul>
-                <li><a class="dropdown-item h6" href="/projects/portfolio">Wireframes</a></li>
-                <li><a class="dropdown-item h6" href="https://github.com/katiewiessfelt/portfolio">Github</a></li>
-                <li><a class="dropdown-item h6" href="/">Site</a>
-              </ul>
-            </li>
-            <li>
-              <span class="dropdown-item h5 sub-category">Kattis</span>
-              <ul>
-                <li><a class="dropdown-item h6" href="https://github.com/katiewiessfelt/kattis">Github</a></li>
-              </ul>
+              <% item.dropdown.forEach(project => { %>
+                <div class="category d-flex flex-row align-items-center">
+                  <span class="dropdown-item h4 text-capitalize"><%= project.title %></span>
+                  <% if (project.badge) { %>
+                    <span class="badge text-bg-secondary text-lowercase"><%= project.badge %></span>
+                  <% } %>
+                </div>
+                <% if (project.links) { %>
+                  <ul class="mt-2">
+                    <% project.links.forEach(link => { %>
+                      <li>
+                        <a class="dropdown-item h6" href="<%= link.href %>">
+                          <%= link.title %>
+                        </a>
+                      </li>
+                    <% }) %>
+                  </ul>
+                <% } %>
+              <% }) %>
             </li>
           </ul>
-        </li>
-      </ul>
+      <% } else { %>
+          <div class="btn-group">
+          <button name="<%= item.id %>" type="button" class="btn text-uppercase">        
+            <%= item.title %>
+          </button>
+      <% } %>
     </div>
-    <div class="btn-group">
-      <button name="experience" type="button" class="btn">
-        WORK HISTORY
-      </button>
-    </div>
-    <div class="btn-group">
-      <button name="about" type="button" class="btn">
-        ABOUT
-      </button>
-    </div>
+    <% }) %>
   </div>
   <!-- mobile nav -->
   <div id="mobile-nav" class="flex-row justify-content-end my-3">
     <i class="fa-solid fa-bars"></i>
     <div class="overlay d-none pt-3">
-      <div class="d-flex flex-column ps-3"><a class="h5" href="/">Home</a></div>
-      <hr />
-      <div class="d-flex flex-column ps-3"><a class="h5" href="/projects">Projects</a></div>
-      <hr />
-      <div class="d-flex flex-column ps-3">
-        <span class="h5 text-uppercase">Castle CMS</span>
-        <div class="h6 d-flex flex-column ps-3">
-          <a href="https://github.com/castlecms/castle.cms/pull/553">SHA256</a>
-          <a href="https://github.com/castlecms/castle.cms/pull/554">Fix Celery</a>
-          <a href="https://github.com/castlecms/castle.cms/pull/572">Dynamic Form</a>
-          <a href="https://github.com/castlecms/castle.cms/pull/580">Open AI</a>
-          <a href="https://github.com/castlecms/castle.cms/pull/583">Fix Upload File Form</a>
-          <a href="https://github.com/castlecms/castle.cms/pull/612">Query Listing</a>
+      <% header.forEach((item, index) => { %>
+        <% if (item.dropdown !== undefined) { %>
+          <div class="d-flex flex-column ps-3">
+            <div class="d-flex flex-row align-items-center">
+              <a class="h5 text-uppercase" href="<%= item.href %>"><%= item.title %></a>
+              <% if (item.badge) { %>
+                <span class="badge text-bg-secondary text-lowercase"><%= item.badge %></span>
+              <% } %>
+            </div>
+            <div class="h6 d-flex flex-column ps-3">
+              <% item.dropdown.forEach(project => { %>
+                <% if (project.href !== undefined) { %>
+                  <a class="text-uppercase" href="<%= project.href %>"><%= project.title %></a>
+                <% } else { %>
+                  <span class="text-uppercase"><%= project.title %></span>
+                <% } %>
+                <% if (project.links !== undefined) { %>
+                  <div class="h6 d-flex flex-column ps-3">
+                    <% project.links.forEach(link => { %>
+                      <a href="<%= link.href %>"><%= link.title %></a>
+                    <% }) %>
+                  </div>
+                <% } %>
+              <% }) %>
+            </div>
+        <% } else { %>
+          <div class="d-flex flex-column ps-3">
+            <a class="h5 text-uppercase" href="<%= item.href %>"><%= item.title %></a>
+        <% } %>
         </div>
-      </div>
-      <hr />
-      <div class="d-flex flex-column ps-3">
-        <span class="h5 text-uppercase">TIBI</span>
-        <div class="d-flex flex-column ps-3 h6">
-          <a href="/projects/TIBI">Wireframes</a>
-        </div>
-      </div>
-      <hr />
-      <div class="d-flex flex-column ps-3">
-        <span class="h5 text-uppercase">Personal Projects</span>
-        <div class="d-flex flex-column ps-3">
-          <span class="h5">Bed and Biscuits</span>
-          <div class="h6 d-flex flex-column ps-3">
-            <a href="/projects/bed-and-biscuits">Wireframes</a>
-            <a href="https://github.com/katiewiessfelt/bed-and-biscuits">Github</a>
-            <a href="https://katiewiessfelt.github.io/bed-and-biscuits/">Site</a>
-          </div>
-        </div>
-        <div class="d-flex flex-column ps-3">
-          <span class="h5">Portfolio</span>
-          <div class="h6 d-flex flex-column ps-3">
-            <a href="/projects/portfolio">Wireframes</a>
-            <a href="https://github.com/katiewiessfelt/portfolio">Github</a>
-            <a href="/">Site</a>
-          </div>
-        </div>
-        <div class="d-flex flex-column ps-3">
-          <span class="h5">Kattis</span>
-          <div class="h6 d-flex flex-column ps-3">
-            <a href="https://github.com/katiewiessfelt/kattis">Github</a>
-          </div>
-        </div>
-      </div>
-      <hr />
-      <div class="d-flex flex-column ps-3"><a class="h5" href="/work-history">Work History</a></div>
-      <hr />
-      <div class="d-flex flex-column ps-3 pb-3"><a class="h5" href="/about">About</a></div>
+        <% if (index + 1 < header.length) { %>
+          <hr />
+        <% } %>
+      <% }) %>
     </div>
   </div>
 </div>
