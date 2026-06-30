@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<%- include('./partials/head'); %>
+
+  <body>
+    <%- include('./partials/header'); %>
+      <div>
+        <div class="p-5">
+          <div class="d-flex flex-row align-items-center">
+            <h2>
+              <%= title %>
+            </h2>
+            <% if (giturl !== "") { %>
+              <span class="badge text-bg-primary text-uppercase ms-3"><a href="<%= giturl %>" style="color: white;">code</a></span>
+            <% } %>
+            <% if (url !== "") { %>
+              <span class="badge text-bg-primary text-uppercase ms-3"><a href="<%= url %>" style="color: white;">site</a></span>
+            <% } %>
+          </div>
+          <% languages.forEach( language => { %>
+            <img src="/images/logos/<%= language.id %>.png" style="height: 50px" alt="<%= language.name %>"/>
+          <% }) %>
+        </div>
+        <div class="d-grid px-5">
+          <div class="row mb-4">
+            <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 p-3 pe-5 overflow-scroll" id="description">
+              <h5>Description</h5>
+              <% description.forEach(paragraph => { %>
+                <p><%= paragraph %></p>
+              <% }) %>
+              <h5>Experience</h5>
+              <% learned.forEach(paragraph => { %>
+                <p><%= paragraph %></p>
+              <% }) %>
+            </div>
+            <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12" id="tabbedWireframes">
+              <div class="d-flex flex-row">
+                <ul class="nav col-3 border-0 nav-tabs d-flex flex-column" id="wireframes" role="tablist">
+                  <% wireframes.forEach((image, index)=> { %>
+                    <li class="nav-item" role="presentation">
+                      <button style="border-radius: .375rem 0 0 .375rem;"
+                        class="nav-link <%= index == 0 ? 'active' : '' %> w-100" id="tab-<%= index %>"
+                        data-bs-toggle="tab" data-bs-target="#tab-pane-<%= index %>" type="button" role="tab"
+                        aria-controls="tab-pane-<%= index %>" aria-selected="<%= index == 0 ? 'true' : 'false' %>">
+                        <%= image.title %>
+                      </button>
+                    </li>
+                    <% }) %>
+                </ul>
+                <div class="col-9 tab-content overflow-scroll" id="wireframesContent">
+                  <% wireframes.forEach((image, index)=> { %>
+                    <div class="tab-pane fade<%= index == 0 ? ' show active' : '' %>" id="tab-pane-<%= index %>"
+                      role="tabpanel" aria-labelledby="tab-<%= index %>" tabindex="0">
+                      <img src="<%= imgsrc %>/<%= image.src %>" class="d-block w-100" alt="<%= image.src %>">
+                    </div>
+                    <% }) %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <%- include('./partials/footer'); %>
+        <script type="module">
+          $(document).on('click', 'img', function () {
+            window.open(this.src);
+          })
+        </script>
+  </body>
+
+  <link rel="stylesheet" href="/css/projects.css">
+
+</html>

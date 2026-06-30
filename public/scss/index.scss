@@ -1,3 +1,5 @@
+@use 'style';
+
 #home {
   hr.thick-hr {
     /* Adjust the value for desired thickness */
@@ -10,7 +12,7 @@
 
   .skill-box {
     text-align: center;
-    @media (max-width: 500px) {
+    @media (max-width: style.$custom-xs-max) {
       /* small screen */
       padding: 3em 2em;
       &:nth-child(2) {
@@ -18,7 +20,7 @@
         border-bottom: 5px solid var(--cyan);
       }
     }
-    @media (max-width: 768px) and (min-width: 500px) {
+    @media (max-width: style.$custom-md-max) and (min-width: style.$custom-sm-min) {
       /* small screen */
       padding: 5em 10em;
       &:nth-child(2) {
@@ -26,7 +28,7 @@
         border-bottom: 5px solid var(--cyan);
       }
     }
-    @media (min-width: 769px) {
+    @media (min-width: style.$custom-lg-min) {
       /* large screen */
       padding: 3em;
       &:nth-child(2) {
@@ -42,13 +44,13 @@
   }
 
   #skills {
-    @media (min-width: 769px) {
+    @media (min-width: style.$custom-lg-min) {
       /* large screen */
       display: flex;
       flex-direction: row;
       margin-top: 4em;
     }
-    @media (max-width: 768px) {
+    @media (max-width: style.$custom-md-max) {
       /* small screen */
       display: flex;
       flex-direction: column;
@@ -56,20 +58,20 @@
   }
 
   h2 {
-    @media (max-width: 1024px) {
+    @media (max-width: style.$custom-lg-max) {
       width: 33.33333333% !important;
     }
   }
 
   .header-accent {
-    @media (max-width: 768px) {
+    @media (max-width: style.$custom-md-max) {
       /* small screen */
       display: none;
     }
   }
 
   #accent-border {
-    @media (max-width: 575px) {
+    @media (max-width: style.$custom-sm-max) {
       position: relative;
       padding: 2rem;
       background: none; /* inner bg */
@@ -98,7 +100,7 @@
         pointer-events: none;
       }
     }
-    @media (max-width: 768px) and (min-width: 576px) {
+    @media (max-width: style.$custom-md-max) and (min-width: style.$custom-md-min) {
       position: relative;
       padding: 2rem;
       background: none; /* inner bg */
@@ -156,7 +158,7 @@
       display: flex;
       justify-content: space-around;
       width: 100%;
-      @media (max-width: 1024px) and (min-width: 769px) {
+      @media (max-width: style.$custom-lg-max) and (min-width: style.$custom-lg-min) {
         margin-bottom: 3em;
         > button {
           margin: 1em;
@@ -164,7 +166,7 @@
       }
     }
 
-    @media (max-width: 1024px) and (min-width: 769px) {
+    @media (max-width: style.$custom-lg-max) and (min-width: style.$custom-lg-min) {
       top: 43%;
       left: 50%;
       flex-direction: column;
@@ -173,24 +175,24 @@
 
   #actions-mobile {
     display: none;
-    @media (max-width: 768px) {
+    @media (max-width: style.$custom-md-max) {
       margin-top: 3em;
       margin-bottom: 3em;
       display: flex;
     }
-    @media (max-width: 1024px) and (min-width: 769px) {
+    @media (max-width: style.$custom-lg-max) and (min-width: style.$custom-lg-min) {
       display: none;
     }
   }
 
   #chartdiv-mobile {
     display: none;
-    @media (max-width: 768px) {
+    @media (max-width: style.$custom-md-max) {
       display: flex;
       width: 100%;
       height: 500px;
     }
-    @media (max-width: 1024px) and (min-width: 769px) {
+    @media (max-width: style.$custom-lg-max) and (min-width: style.$custom-lg-min) {
       display: none;
     }
   }
@@ -202,7 +204,7 @@
   }
 
   #actions {
-    @media (max-width: 768px) {
+    @media (max-width: style.$custom-md-max) {
       display: none;
     }
   }
@@ -210,7 +212,7 @@
   #chartdiv {
     width: 100%;
     height: 1400px;
-    @media (max-width: 768px) {
+    @media (max-width: style.$custom-md-max) {
       display: none;
     }
   }
@@ -222,7 +224,7 @@
     border-radius: 40px;
     white-space: nowrap;
     width: 20em;
-    @media (max-width: 768px) {
+    @media (max-width: style.$custom-md-max) {
       margin-bottom: 3em;
     }
   }

@@ -60,16 +60,22 @@ router.get("/projects", async (req, res) => {
   }
 });
 
-router.get("/projects/TIBI", (req, res) => {
-  res.render("projects/TIBI", { title: "TIBI" });
-});
+router.get('/projects/:id', async (req, res) => {
+    try {
+    // Construct absolute URL for the internal endpoint
+    const response = await fetch(`${req.protocol}://${req.get("host")}/api/projects/${req.params.id}`);
 
-router.get("/projects/bed-and-biscuits", (req, res) => {
-  res.render("projects/bed_and_biscuits", { title: "Bed and Biscuits" });
-});
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
 
-router.get("/projects/portfolio", (req, res) => {
-  res.render("projects/portfolio", { title: "Katie Wiessfelt" });
+    const data = await response.json();
+
+    res.render("project", data);
+  } catch (error) {
+    console.error("Error fetching internal API:", error);
+    res.status(500).send("Internal Server Error");
+  }
 });
 
 export default router;

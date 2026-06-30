@@ -1,3 +1,82 @@
+:root {
+  --orange: rgb(255, 119, 0);
+  --yellow: #ffff00;
+  --green: #00ff00;
+  --cyan: #00ffff;
+  --blue: #0000ff;
+  --magenta: #ff00ff;
+  --purple: #8a2be2;
+  --white: rgb(255, 255, 255);
+  --black: rgb(0, 0, 0);
+}
+
+html {
+  display: flex;
+  width: 100%;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--black);
+  color: white;
+  width: 100%;
+}
+
+.main {
+  padding: 1em;
+  max-width: 100vw !important;
+}
+
+/* fonts */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Italic";
+  src: url("/fonts/Inter-Italic-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+h1,
+.h1 {
+  font-size: 70px;
+  font-weight: lighter;
+}
+
+h2,
+.h2 {
+  font-size: 40px;
+  font-weight: normal;
+}
+
+h3,
+.h3 {
+  font-size: 35px;
+  font-weight: normal;
+}
+
+h4,
+.h4 {
+  font-size: 30px;
+  font-weight: normal;
+}
+
+h5,
+.h5,
+li,
+p {
+  font-size: 24px;
+}
+
+p {
+  font-weight: normal;
+}
+
 #projects > div:nth-child(1n) > .card {
   background-color: rgba(255, 255, 0, 0.8);
   border: 5px solid var(--yellow);
@@ -61,11 +140,13 @@
   }
 }
 
-.carousel, .carousel-title {
+.carousel,
+.carousel-title {
   width: 75%;
 }
 @media (max-width: 1024px) {
-  .carousel, .carousel-title {
+  .carousel,
+  .carousel-title {
     width: 80%;
   }
 }
@@ -83,6 +164,78 @@
 }
 
 .carousel-item > img {
+  cursor: pointer;
+}
+
+h5 {
+  font-weight: bold;
+}
+
+#description {
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.75);
+  max-height: 450px;
+}
+
+@media (max-width: 1199px) {
+  #tabbedWireframes {
+    margin-top: 2em;
+  }
+}
+@media (min-width: 1200px) {
+  #tabbedWireframes {
+    padding-left: 4em;
+  }
+  #description {
+    padding-right: 5em;
+  }
+}
+#wireframes li > button {
+  color: color-mix(in srgb, white 50%, black);
+  border: 1px solid white;
+}
+#wireframes li > button:hover {
+  color: white;
+}
+#wireframes li > button.active {
+  color: black;
+}
+#wireframes li:nth-child(5n+1) > button {
+  background-color: color-mix(in srgb, var(--magenta) 20%, black);
+}
+#wireframes li:nth-child(5n+1) > button.active {
+  background-color: var(--magenta);
+}
+#wireframes li:nth-child(5n+2) > button {
+  background-color: color-mix(in srgb, var(--yellow) 20%, black);
+}
+#wireframes li:nth-child(5n+2) > button.active {
+  background-color: var(--yellow);
+}
+#wireframes li:nth-child(5n+3) > button {
+  background-color: color-mix(in srgb, var(--green) 20%, black);
+}
+#wireframes li:nth-child(5n+3) > button.active {
+  background-color: var(--green);
+}
+#wireframes li:nth-child(5n+4) > button {
+  background-color: color-mix(in srgb, var(--blue) 20%, black);
+}
+#wireframes li:nth-child(5n+4) > button.active {
+  background-color: var(--blue);
+}
+#wireframes li:nth-child(5n) > button {
+  background-color: color-mix(in srgb, var(--purple) 20%, black);
+}
+#wireframes li:nth-child(5n) > button.active {
+  background-color: var(--purple);
+}
+
+#wireframesContent {
+  border: 1px solid white;
+  max-height: 450px;
+}
+#wireframesContent img {
   cursor: pointer;
 }
 

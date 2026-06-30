@@ -10,6 +10,28 @@
   --black: rgb(0, 0, 0);
 }
 
+$bs-xs-max: 575px;
+$bs-sm-min: 576px;
+$bs-sm-max: 767px;
+$bs-md-min: 768px;
+$bs-md-max: 991px;
+$bs-lg-min: 992px;
+$bs-lg-max: 1199px;
+$bs-xl-min: 1200px;
+$bs-xl-max: 1399px;
+$bs-xxl-min: 1400px;
+
+$custom-xs-max: 499px;
+$custom-sm-min: 500px;
+$custom-sm-max: 575px;
+$custom-md-min: 576px;
+$custom-md-max: 768px;
+$custom-lg-min: 769px;
+$custom-lg-max: 1024px;
+$custom-xl-min: 1025px;
+$custom-xl-max: 1536px;
+$custom-xxl-min: 1537px;
+
 html {
   display: flex;
   width: 100%

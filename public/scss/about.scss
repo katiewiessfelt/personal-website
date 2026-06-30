@@ -1,19 +1,21 @@
+@use 'style';
+
 #about {
     > .about-images {
         width: 100%;
-        @media (min-width: 1537px) {
+        @media (min-width: style.$custom-xxl-min) {
             width: 41.66666667%;
         }
-        @media (max-width: 1536px) {
+        @media (max-width: style.$custom-xl-max) {
             height: auto;
             width: 100%;
         }
     }
     > .about-blurb {
-        @media (min-width: 1537px) {
+        @media (min-width: style.$custom-xxl-min) {
             width: 58.33333333%;
         }
-        @media (max-width: 1536px) {
+        @media (max-width: style.$custom-xl-max) {
             width: 100%;
         }
     }

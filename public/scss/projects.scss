@@ -1,18 +1,20 @@
+@use "style";
+
 #projects {
   > div:nth-child(1n) > .card {
-    background-color: rgb(255, 255, 0, .8);
+    background-color: rgb(255, 255, 0, 0.8);
     border: 5px solid var(--yellow);
   }
   > div:nth-child(2n) > .card {
-    background-color: rgb(0, 255, 0, .8);
+    background-color: rgb(0, 255, 0, 0.8);
     border: 5px solid var(--green);
   }
   > div:nth-child(3n) > .card {
-    background-color: rgb(0, 255, 255, .8);
+    background-color: rgb(0, 255, 255, 0.8);
     border: 5px solid var(--cyan);
   }
   > div:nth-child(4n) > .card {
-    background-color: rgb(138, 43, 226, .8);
+    background-color: rgb(138, 43, 226, 0.8);
     border: 5px solid var(--purple);
   }
 
@@ -65,7 +67,7 @@
     padding: 0.5em;
   }
 
-  @media (max-width: 1024px) and (min-width: 641px) {
+  @media (max-width: style.$custom-lg-max) and (min-width: 641px) {
     .card-title {
       height: 2em;
       padding-bottom: 2.25em;
@@ -73,10 +75,11 @@
   }
 }
 
-.carousel, .carousel-title {
+.carousel,
+.carousel-title {
   width: 75%;
 
-  @media (max-width: 1024px) {
+  @media (max-width: style.$custom-lg-max) {
     width: 80%;
   }
 }
@@ -95,4 +98,85 @@
 
 .carousel-item > img {
   cursor: pointer;
+}
+
+h5 {
+  font-weight: bold;
+}
+
+#description {
+  background-color: rgba(255,255,255,.1);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.75);
+  max-height: 450px;
+}
+
+@media (max-width: style.$bs-lg-max) { // col-6
+  #tabbedWireframes {
+    margin-top: 2em;
+  }
+}
+
+@media (min-width: style.$bs-xl-min) { // col-12
+  #tabbedWireframes {
+      padding-left: 4em;
+  }
+  #description {
+    padding-right: 5em;
+  }
+}
+
+#wireframes {
+  li > button {
+    color: color-mix(in srgb, white 50%, black);
+    border: 1px solid white;
+    &:hover {
+      color: white;
+    }
+    &.active {
+      color: black;
+    }
+  }
+
+  li:nth-child(5n + 1) > button {
+    background-color: color-mix(in srgb, var(--magenta) 20%, black);
+    &.active{
+      background-color: var(--magenta);
+    }
+  }
+
+  li:nth-child(5n + 2) > button {
+    background-color: color-mix(in srgb, var(--yellow) 20%, black);
+    &.active{
+      background-color: var(--yellow);
+    }
+  }
+
+  li:nth-child(5n + 3) > button {
+    background-color: color-mix(in srgb, var(--green) 20%, black);
+    &.active{
+      background-color: var(--green);
+    }
+  }
+
+  li:nth-child(5n + 4) > button {
+    background-color: color-mix(in srgb, var(--blue) 20%, black);
+    &.active{
+      background-color: var(--blue);
+    }
+  }
+
+  li:nth-child(5n) > button {
+    background-color: color-mix(in srgb, var(--purple) 20%, black);
+    &.active{
+      background-color: var(--purple);
+    }
+  }
+}
+
+#wireframesContent {
+  border: 1px solid white;
+  max-height: 450px;
+  img {
+    cursor: pointer;
+  }
 }

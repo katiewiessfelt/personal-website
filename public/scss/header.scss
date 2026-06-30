@@ -1,3 +1,5 @@
+@use 'style';
+
 #header {
     margin-bottom: 1em;
     background: rgba(255, 0, 245, 0.25);
@@ -5,16 +7,16 @@
 
     #full-nav {
         display: flex;
-        @media (max-width: 499px) {
+        @media (max-width: style.$custom-xs-max) {
             display: none;
         }
     }
 
     #mobile-nav {
-        @media (min-width: 500px) {
+        @media (min-width: style.$custom-sm-min) {
             display: none;
         }
-        @media (max-width: 500px) {
+        @media (max-width: style.$custom-xs-max) {
             display: flex;
             > i {
                 font-size: 3em;
